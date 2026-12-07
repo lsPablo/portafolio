@@ -1042,16 +1042,28 @@ html {
   filter: grayscale(1) contrast(2.4) brightness(1.18);
 }
 
-/* Trama de puntos tipo serigrafía encima de la foto */
+/* Trama de puntos solo en las zonas oscuras (en lo blanco no se nota) */
+.presentacion__foto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--papel) 0.8px, transparent 1.2px);
+  background-size: 4px 4px;
+  mix-blend-mode: lighten;
+  opacity: 0.55;
+}
+
+/* El blanco del fondo de la foto toma el color crema del papel (efecto PNG) */
 .presentacion__foto::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
   pointer-events: none;
-  background-image: radial-gradient(circle, rgba(13, 13, 13, 0.55) 0.9px, transparent 1.3px);
-  background-size: 4px 4px;
-  mix-blend-mode: multiply;
-  opacity: 0.7;
+  background-color: var(--papel);
+  mix-blend-mode: darken;
 }
 
 @media (min-width: 1000px) and (min-height: 600px) {
