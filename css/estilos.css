@@ -1,0 +1,929 @@
+/* =========================================================
+   PORTAFOLIO — ESTILOS
+   Estilo: blanco y negro, tipografía gruesa en mayúsculas,
+   líneas finas y textura de papel / fotocopia.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800;900&display=swap");
+
+
+/* ---------- 1. VARIABLES ---------- */
+:root {
+  --papel: #e9e9e5;          /* fondo de la "hoja" */
+  --fondo: #c4c4bf;          /* fondo exterior con textura */
+  --tinta: #0d0d0d;          /* negro de textos y líneas */
+  --gris: #a3a39e;           /* relleno de fotos mientras cargan */
+  --linea: 1.5px solid var(--tinta);
+
+  --margen: clamp(1rem, 3vw, 2.75rem);   /* margen lateral */
+  --espacio: clamp(1.5rem, 4vw, 3.5rem); /* separación entre bloques */
+
+  --fuente: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+
+  /* Texturas hechas con SVG (no necesitan archivos de imagen) */
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --manchas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+}
+
+
+/* ---------- 2. RESET BÁSICO ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+
+/* ---------- 3. PÁGINA ---------- */
+html {
+  min-height: 100%;
+  background-color: var(--fondo);
+  background-image: var(--manchas), var(--grano);
+}
+
+/* El <body> funciona como la "hoja" con borde, igual que en el boceto */
+.pagina {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: 1360px;
+  min-height: calc(100vh - 2 * clamp(0.5rem, 2vw, 1.5rem));
+  margin: clamp(0.5rem, 2vw, 1.5rem) auto;
+  border: var(--linea);
+  background-color: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fuente);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Grano de fotocopia encima de todo (no bloquea clics) */
+.pagina::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background-image: var(--grano);
+  opacity: 0.3;
+  mix-blend-mode: multiply;
+}
+
+
+/* ---------- 4. ENCABEZADO / MENÚ ---------- */
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  min-height: 4.5rem;
+  padding: 1.1rem var(--margen);
+  border-bottom: var(--linea);
+}
+
+.menu__lista {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem clamp(0.5rem, 1.6vw, 1.75rem);
+}
+
+/* INICIO separado del resto, como en el boceto */
+.menu__lista li:first-child {
+  margin-right: clamp(0.5rem, 9vw, 9rem);
+}
+
+.menu__enlace {
+  display: inline-block;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.menu__enlace--inicio {
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.menu__enlace--inicio::before { content: "[ "; }
+.menu__enlace--inicio::after  { content: " ]"; }
+
+.menu__enlace:hover,
+.menu__enlace.activo {
+  background-color: var(--tinta);
+  color: var(--papel);
+}
+
+
+/* ---------- 5. REDES ---------- */
+.redes {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.redes__etiqueta {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.redes__lista {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Círculos: aquí después puedes meter tus íconos (<img> o <svg>) */
+.redes__icono {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: var(--linea);
+  border-radius: 50%;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.redes__icono:hover {
+  background-color: var(--tinta);
+  color: var(--papel);
+}
+
+.redes__icono img,
+.redes__icono svg {
+  width: 55%;
+  height: 55%;
+}
+
+
+/* ---------- 6. ELEMENTOS COMUNES ---------- */
+.contenido {
+  flex: 1;
+  padding: var(--espacio) var(--margen);
+}
+
+.titulo {
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.subtitulo {
+  font-size: clamp(1.4rem, 2.6vw, 2.4rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+/* Viñeta: pequeño rombo antes de subtítulos y grupos */
+.subtitulo::before,
+.perfil__subtitulo::before,
+.lista__grupo::before {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-right: 0.6em;
+  background-color: currentColor;
+  transform: rotate(45deg);
+  vertical-align: 0.18em;
+}
+
+.texto {
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.texto p + p {
+  margin-top: 1em;
+}
+
+/* Fotos: blanco y negro con alto contraste, como la referencia */
+.fotografia,
+.imagen-lateral {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--gris);
+}
+
+.fotografia {
+  aspect-ratio: 1 / 1;
+}
+
+.fotografia img,
+.imagen-lateral img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.3) brightness(1.05);
+  mix-blend-mode: multiply;
+}
+
+/* Botón tipo "SEND MESSAGE" de la referencia */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.1em 0.2em;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.14em;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.boton::after {
+  content: "↗";
+  font-size: 0.8em;
+}
+
+.boton:hover {
+  background-color: var(--tinta);
+  color: var(--papel);
+}
+
+
+/* ---------- 7. INICIO ---------- */
+.presentacion {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--espacio);
+  height: 100%;
+}
+
+.presentacion__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.5rem;
+}
+
+/* Asterisco decorativo de la referencia */
+.presentacion__texto::before {
+  content: "✱";
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 0.7;
+}
+
+.pagina-inicio .titulo {
+  font-size: clamp(2.6rem, 5.4vw, 5.5rem);
+  line-height: 0.9;
+}
+
+.presentacion__texto {
+  gap: 1.75rem;
+}
+
+/* Foto de inicio: completa (sin recorte) y con el fondo fundido con el papel */
+.presentacion__foto {
+  aspect-ratio: auto;
+  justify-self: center;
+  background-color: transparent;
+}
+
+.presentacion__foto img {
+  position: static;
+  width: auto;
+  height: auto;
+  max-height: 78vh;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.15);
+  clip-path: inset(0.6%); /* quita el filo oscuro del borde de la foto */
+}
+
+.presentacion__nombre {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-bottom: 0.6rem;
+  border-bottom: var(--linea);
+}
+
+.presentacion__rol {
+  max-width: 36ch;
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* Íconos de redes (archivos en img/iconos/) */
+.redes__icono img {
+  width: 50%;
+  height: 50%;
+  transition: filter 0.2s;
+}
+
+.redes__icono:hover img {
+  filter: invert(1);
+}
+
+
+/* ---------- 8. SOBRE MÍ ---------- */
+.perfil {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "foto titulo"
+    "foto texto";
+  gap: 2rem var(--espacio);
+}
+
+.perfil .titulo {
+  grid-area: titulo;
+  align-self: end;
+}
+
+.perfil__foto {
+  grid-area: foto;
+  align-self: start;
+  position: sticky;
+  top: 1.5rem;
+}
+
+.perfil__texto {
+  grid-area: texto;
+  padding-top: 1.25rem;
+  border-top: var(--linea);
+}
+
+.perfil__subtitulo {
+  margin: 2rem 0 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Etiquetas con borde (habilidades técnicas, intereses) */
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.etiquetas li {
+  padding: 0.3rem 0.65rem;
+  border: var(--linea);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.perfil__resumen {
+  margin-bottom: 1em;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.perfil__intereses {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.perfil__intereses span {
+  margin: 0 0.35em;
+  font-weight: 400;
+}
+
+/* Lista con guion (habilidades blandas) */
+.lista-simple li {
+  position: relative;
+  padding: 0.45rem 0 0.45rem 1.4rem;
+  border-bottom: 1px solid rgba(13, 13, 13, 0.25);
+}
+
+.lista-simple li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+}
+
+
+/* ---------- 9. FORMACIÓN Y LOGROS ---------- */
+.pagina-formacion .contenido,
+.pagina-logros .contenido {
+  display: flex;
+  padding: 0;
+}
+
+.seccion-lista {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "titulo imagen"
+    "lista  imagen";
+}
+
+.seccion-lista .titulo {
+  grid-area: titulo;
+  padding: var(--espacio) var(--margen) 2rem;
+}
+
+.imagen-lateral {
+  grid-area: imagen;
+  min-height: 420px;
+  border-left: var(--linea);
+}
+
+/* Logros: recorre el encuadre a la derecha para que aparezca la persona de la izquierda */
+.pagina-logros .imagen-lateral img {
+  object-position: 40% center;
+}
+
+.lista {
+  grid-area: lista;
+  padding: 0 var(--margen) var(--espacio);
+  counter-reset: elemento;
+}
+
+.lista__elemento {
+  counter-increment: elemento;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-bottom: var(--linea);
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.lista__elemento:first-child {
+  border-top: var(--linea);
+}
+
+/* Número 01, 02, 03... a la derecha */
+.lista__elemento::after {
+  content: counter(elemento, decimal-leading-zero);
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Numeración 01, 02… reinicia en cada grupo */
+.lista ul {
+  counter-reset: elemento;
+}
+
+/* Encabezado de grupo: Escolaridad, Cursos, Reconocimientos… */
+.lista__grupo {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lista__grupo:first-child {
+  margin-top: 0;
+}
+
+/* Fila sencilla (idiomas): sin número */
+.lista__elemento--simple {
+  counter-increment: none;
+}
+
+.lista__elemento--simple::after {
+  content: none;
+}
+
+.lista__nivel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: none;
+}
+
+/* Competencias en dos columnas: programación / audiovisual */
+.competencias {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: var(--linea);
+  border-bottom: var(--linea);
+}
+
+.competencias__bloque {
+  padding: 1.1rem 1.25rem 1.25rem 0;
+}
+
+.competencias__bloque + .competencias__bloque {
+  padding-left: 1.25rem;
+  padding-right: 0;
+  border-left: var(--linea);
+}
+
+.competencias__titulo {
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lista__titulo {
+  font-size: inherit;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.lista__detalle {
+  max-width: 60ch;
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+/* LOGROS: imagen a la izquierda */
+.seccion-lista--invertida {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  grid-template-areas:
+    "imagen titulo"
+    "imagen lista";
+}
+
+.seccion-lista--invertida .imagen-lateral {
+  border-left: 0;
+  border-right: var(--linea);
+}
+
+
+/* ---------- 10. PORTAFOLIO ---------- */
+.pagina-portafolio .titulo {
+  margin-bottom: var(--espacio);
+}
+
+.proyecto {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "foto subtitulo"
+    "foto texto";
+  gap: 1.25rem var(--espacio);
+  padding: 2rem 0;
+  border-top: var(--linea);
+}
+
+/* Índice de secciones bajo el título */
+.indice {
+  margin-bottom: var(--espacio);
+}
+
+.indice__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  counter-reset: indice;
+}
+
+.indice__lista a {
+  counter-increment: indice;
+  display: inline-block;
+  padding: 0.4rem 0.7rem;
+  border: var(--linea);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.indice__lista a::before {
+  content: counter(indice, decimal-leading-zero) " / ";
+  font-weight: 600;
+}
+
+.indice__lista a:hover {
+  background-color: var(--tinta);
+  color: var(--papel);
+}
+
+/* Cada sección del portafolio */
+.pagina-portafolio .contenido {
+  counter-reset: seccion;
+}
+
+.proyectos {
+  counter-increment: seccion;
+  scroll-margin-top: 1.5rem;
+}
+
+.proyectos + .proyectos {
+  margin-top: var(--espacio);
+}
+
+/* Banda negra con el nombre de la sección (como la franja de la referencia) */
+.proyectos__encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1rem clamp(1rem, 2vw, 1.5rem);
+  background-color: var(--tinta);
+  color: var(--papel);
+}
+
+.proyectos__titulo {
+  font-size: clamp(1.8rem, 4.5vw, 4rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.proyectos__titulo::before {
+  content: counter(seccion, decimal-leading-zero) " ";
+  font-size: 0.45em;
+  vertical-align: top;
+  letter-spacing: 0;
+}
+
+.proyectos__intro {
+  max-width: 34ch;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* El primer proyecto no necesita línea arriba (ya está la banda) */
+.proyectos__encabezado + .proyecto {
+  border-top: 0;
+}
+
+.proyecto__foto      { grid-area: foto; }
+
+/* Fotos de proyecto: completas (sin recorte) y centradas dentro del cuadro */
+.proyecto__foto img {
+  box-sizing: border-box;
+  padding: 6%;
+  object-fit: contain;
+}
+.proyecto__subtitulo { grid-area: subtitulo; }
+.proyecto__texto     { grid-area: texto; }
+
+.proyecto__categoria {
+  display: inline-block;
+  margin-bottom: 0.85rem;
+  padding: 0.2rem 0.55rem;
+  background-color: var(--tinta);
+  color: var(--papel);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.proyecto__texto p + p {
+  margin-top: 0;
+}
+
+.proyecto__texto p:not(.proyecto__categoria) {
+  max-width: 65ch;
+}
+
+
+/* =========================================================
+   11. MÓVIL (hasta 760px)
+   ========================================================= */
+@media (max-width: 760px) {
+
+  .pagina {
+    margin: 0.5rem;
+    min-height: calc(100vh - 1rem);
+  }
+
+  /* --- Menú en columna, como filas con línea --- */
+  .encabezado {
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .menu__lista {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .menu__lista li:first-child {
+    margin-right: 0;
+  }
+
+  .menu__enlace {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3rem;
+    padding: 0.5rem 0.25rem;
+    border-bottom: var(--linea);
+    font-size: 0.9rem;
+  }
+
+  .menu__enlace:not(.menu__enlace--inicio)::after {
+    content: "↗";
+  }
+
+  .menu__enlace--inicio {
+    justify-content: flex-start;
+    gap: 0.3em;
+  }
+
+  .menu__enlace--inicio.activo {
+    background-color: transparent;
+    color: var(--tinta);
+  }
+
+  /* La página actual no aparece en la lista (igual que en el boceto) */
+  .menu__enlace.activo:not(.menu__enlace--inicio) {
+    display: none;
+  }
+
+  /* En todas las páginas menos INICIO el menú baja al final */
+  .pagina:not(.pagina-inicio) .encabezado {
+    order: 2;
+    border-bottom: 0;
+    border-top: var(--linea);
+  }
+
+  /* REDES a la derecha de [ INICIO ] */
+  .redes {
+    position: absolute;
+    top: 1.1rem;
+    right: var(--margen);
+    height: 3rem;
+  }
+
+  .redes__icono {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .titulo {
+    font-size: clamp(2.6rem, 14vw, 4.5rem);
+  }
+
+  /* --- Inicio --- */
+  .presentacion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .presentacion__foto {
+    order: -1;
+    width: min(100%, 300px);
+  }
+
+  .presentacion__texto {
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .presentacion__texto::before {
+    display: none;
+  }
+
+  .pagina-inicio .titulo {
+    font-size: clamp(2rem, 11vw, 3.4rem);
+  }
+
+  .presentacion__rol {
+    margin: 0 auto;
+  }
+
+  .perfil__foto {
+    position: relative;
+    top: auto;
+  }
+
+  .subtitulo {
+    line-height: 1.05;
+  }
+
+  /* --- Sobre mí --- */
+  .perfil {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "titulo"
+      "foto"
+      "texto";
+    gap: 1.5rem;
+  }
+
+  /* --- Formación y Logros --- */
+  .pagina-formacion .contenido,
+  .pagina-logros .contenido {
+    padding: var(--espacio) var(--margen);
+  }
+
+  .seccion-lista,
+  .seccion-lista--invertida {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "titulo"
+      "imagen"
+      "lista";
+    gap: 1.5rem;
+  }
+
+  .seccion-lista .titulo,
+  .lista {
+    padding: 0;
+  }
+
+  .imagen-lateral,
+  .seccion-lista--invertida .imagen-lateral {
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+    border: 0;
+  }
+
+  /* --- Portafolio --- */
+  .proyecto {
+    grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "foto  subtitulo"
+      "texto texto";
+    gap: 1rem;
+    padding: 1.5rem 0;
+  }
+
+  .proyecto__subtitulo {
+    align-self: center;
+  }
+
+  /* Competencias: una columna en celular */
+  .competencias {
+    grid-template-columns: 1fr;
+  }
+
+  .competencias__bloque,
+  .competencias__bloque + .competencias__bloque {
+    padding: 1rem 0;
+    border-left: 0;
+  }
+
+  .competencias__bloque + .competencias__bloque {
+    border-top: var(--linea);
+  }
+
+  .indice__lista a {
+    font-size: 0.72rem;
+  }
+}

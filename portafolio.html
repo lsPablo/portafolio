@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio | Pablo César Gallegos Valencia</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina pagina-portafolio">
+
+  <!-- ENCABEZADO / MENÚ + REDES -->
+  <header class="encabezado">
+    <nav class="menu" aria-label="Menú principal">
+      <ul class="menu__lista">
+        <li><a class="menu__enlace menu__enlace--inicio" href="index.html">Inicio</a></li>
+        <li><a class="menu__enlace" href="sobre-mi.html">Sobre mí</a></li>
+        <li><a class="menu__enlace" href="formacion.html">Formación</a></li>
+        <li><a class="menu__enlace" href="logros.html">Logros</a></li>
+        <li><a class="menu__enlace activo" href="portafolio.html" aria-current="page">Portafolio</a></li>
+      </ul>
+    </nav>
+
+    <div class="redes">
+      <span class="redes__etiqueta">Redes</span>
+      <ul class="redes__lista">
+        <li><a class="redes__icono" href="https://github.com/lsPablo" target="_blank" rel="noopener" aria-label="GitHub"><img src="img/iconos/github.svg" alt=""></a></li>
+        <li><a class="redes__icono" href="https://www.instagram.com/pablocesar_valencia" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/iconos/instagram.svg" alt=""></a></li>
+        <li><a class="redes__icono" href="https://www.facebook.com/share/19ZXfkwHHu/" target="_blank" rel="noopener" aria-label="Facebook"><img src="img/iconos/facebook.svg" alt=""></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main class="contenido">
+
+    <h1 class="titulo">Portafolio</h1>
+
+    <!-- ÍNDICE DE SECCIONES -->
+    <nav class="indice" aria-label="Secciones del portafolio">
+      <ul class="indice__lista">
+        <li><a href="#programacion">Programación</a></li>
+        <li><a href="#audiovisual">Edición y diseño audiovisual</a></li>
+        <li><a href="#locucion">Narración y locución</a></li>
+        <li><a href="#emprendimiento">Emprendimiento</a></li>
+      </ul>
+    </nav>
+
+    <!-- ============ 01 · PROGRAMACIÓN ============ -->
+    <section class="proyectos" id="programacion">
+      <header class="proyectos__encabezado">
+        <h2 class="proyectos__titulo">Programación</h2>
+        <p class="proyectos__intro">Software que he desarrollado, desde herramientas de consola hasta apps móviles.</p>
+      </header>
+
+      <!-- PROYECTO: ENTREN-ANDO -->
+      <article class="proyecto">
+        <figure class="fotografia proyecto__foto">
+          <img src="img/proyecto-entrenando.jpg" alt="FOTOGRAFIA">
+        </figure>
+        <h3 class="subtitulo proyecto__subtitulo">Entren-Ando</h3>
+        <div class="texto proyecto__texto">
+          <p class="proyecto__categoria">En desarrollo · Product Owner · Scrum</p>
+          <p>
+            App móvil multiplataforma de entrenamiento de fuerza y nutrición que estoy desarrollando
+            en equipo con metodología Scrum. Como Product Owner defino la visión del producto y guío
+            al equipo a lo largo de los sprints, trabajando con GitLab y Jira. Funciona sin conexión
+            (offline-first), con una base de datos local cifrada en SQLite.
+          </p>
+        </div>
+      </article>
+
+      <!-- PROYECTO: CINE -->
+      <article class="proyecto">
+        <figure class="fotografia proyecto__foto">
+          <img src="img/proyecto-cine.jpg" alt="FOTOGRAFIA">
+        </figure>
+        <h3 class="subtitulo proyecto__subtitulo">Gestor de Cine</h3>
+        <div class="texto proyecto__texto">
+          <p class="proyecto__categoria">Java · Interfaz ASCII</p>
+          <p>
+            Sistema de gestión de un cine tipo cinepolis hecho completamente en Java, con una interfaz construida que funciona desde terminal.
+          </p>
+        </div>
+      </article>
+
+      <!-- PROYECTO: DESCARGADOR -->
+      <article class="proyecto">
+        <figure class="fotografia proyecto__foto">
+          <img src="img/proyecto-descargador.jpg" alt="FOTOGRAFIA">
+        </figure>
+        <h3 class="subtitulo proyecto__subtitulo">Descargador de YouTube</h3>
+        <div class="texto proyecto__texto">
+          <p class="proyecto__categoria">Java · Interfaz ASCII</p>
+          <p>
+            Aplicación de consola con interfaz ASCII para descargar videos y audios de YouTube,
+            incluyendo playlists completas.
+          </p>
+        </div>
+      </article>
+
+      <!-- PROYECTO: REPLAY MOD -->
+      <article class="proyecto">
+        <figure class="fotografia proyecto__foto">
+          <img src="img/proyecto-replay.jpg" alt="FOTOGRAFIA">
+        </figure>
+        <h3 class="subtitulo proyecto__subtitulo">Reparador para Replay Mod</h3>
+        <div class="texto proyecto__texto">
+          <p class="proyecto__categoria">Java · Minecraft</p>
+          <p>
+            Herramienta que repara los archivos corruptos de las grabaciones del Replay Mod de
+            Minecraft y además los optimiza, para recuperar grabaciones que de otro modo se perderían.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ 02 · EDICIÓN Y DISEÑO AUDIOVISUAL ============ -->
+    <section class="proyectos" id="audiovisual">
+      <header class="proyectos__encabezado">
+        <h2 class="proyectos__titulo">Edición y diseño audiovisual</h2>
+        <p class="proyectos__intro">Video, sonido e imagen pensados para contar una historia.</p>
+      </header>
+
+      <article class="proyecto">
+        <figure class="fotografia proyecto__foto">
+          <img src="img/proyecto-edicion.jpg" alt="FOTOGRAFIA">
+        </figure>
+        <h3 class="subtitulo proyecto__subtitulo">Edición de Videos</h3>
+        <div class="texto proyecto__texto">
+          <p class="proyecto__categoria">Premiere Pro · Photoshop · Audacity</p>
+          <p>
+            En mis tiempos libres de manera freelancer me dedico a la edicion de videos de formato largo. Pensados para mantener
+            el mayor tiempo la retencion del espectador, alcanzando más de 1M de visitas en conjunto.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ 03 · NARRACIÓN Y LOCUCIÓN ============ -->
+    <section class="proyectos" id="locucion">
+      <header class="proyectos__encabezado">
+        <h2 class="proyectos__titulo">Narración y locución</h2>
+        <p class="proyectos__intro">La voz detrás de la historia.</p>
+      </header>
+
+      <article class="proyecto">
+        <figure class="fotografia proyecto__foto">
+          <img src="img/proyecto-locucion.jpg" alt="FOTOGRAFIA" sizes="70%">
+        </figure>
+        <h3 class="subtitulo proyecto__subtitulo">+100 locuciones</h3>
+        <div class="texto proyecto__texto">
+          <p class="proyecto__categoria">Locución · Audacity · ~2 años</p>
+          <p>
+            Cerca de dos años trabajando como locutor, con más de 100 locuciones de guiones de
+            alrededor de 10 minutos cada uno. Me encargo de la interpretación, la grabación y la
+            limpieza del audio para que la voz acompañe el ritmo de la historia en proyectos pequeños.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ 04 · EMPRENDIMIENTO ============ -->
+    <section class="proyectos" id="emprendimiento">
+      <header class="proyectos__encabezado">
+        <h2 class="proyectos__titulo">Emprendimiento</h2>
+        <p class="proyectos__intro">Innovación con impacto ambiental.</p>
+      </header>
+
+      <article class="proyecto">
+        <figure class="fotografia proyecto__foto">
+          <img src="img/proyecto-pocalli.jpg" alt="FOTOGRAFIA">
+        </figure>
+        <h3 class="subtitulo proyecto__subtitulo">Pocalli</h3>
+        <div class="texto proyecto__texto">
+          <p class="proyecto__categoria">Innovación sustentable · 2023</p>
+          <p>
+            Desarrollo de briquetas ecológicas de aserrín. Un proyecto multipremiado que requirió
+            investigación, trabajo en equipo y una presentación de impacto para inversores en Nayarit.
+          </p>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+</body>
+</html>
