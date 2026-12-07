@@ -1039,7 +1039,8 @@ html {
 }
 
 .presentacion__foto img {
-  filter: grayscale(1) contrast(2.4) brightness(1.18);
+  /* Foto nocturna: se aclara antes de subir el contraste */
+  filter: grayscale(1) brightness(1.9) contrast(1.7);
 }
 
 /* Trama de puntos solo en las zonas oscuras (en lo blanco no se nota) */
