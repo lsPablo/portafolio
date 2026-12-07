@@ -942,76 +942,49 @@ html {
   font-size: clamp(1.1rem, 1.6vw, 1.4rem);
 }
 
-/* --- SOBRE MÍ y FORMACIÓN: en PC todo cabe en una pantalla, sin scroll --- */
+/* --- INICIO y FORMACIÓN: en PC todo cabe en una pantalla, sin scroll --- */
 @media (min-width: 1000px) and (min-height: 600px) {
 
-  .pagina-sobre-mi,
+  .pagina-inicio,
   .pagina-formacion {
     height: calc(100vh - 2 * clamp(0.5rem, 2vw, 1.5rem));
     min-height: 0;
     overflow: hidden;
   }
 
-  .pagina-sobre-mi .contenido,
+  .pagina-inicio .contenido,
   .pagina-formacion .contenido {
     min-height: 0;
   }
 
-  /* Sobre mí: foto | título + resumen + texto en dos columnas */
-  .pagina-sobre-mi .contenido {
+  /* Inicio: texto y foto escalan con el alto de la pantalla */
+  .pagina-inicio .contenido {
     display: flex;
-    padding: clamp(1rem, 2.5vh, 2rem) var(--margen);
+    padding: clamp(1rem, 3vh, 2.5rem) var(--margen);
   }
 
-  .pagina-sobre-mi .perfil {
+  .pagina-inicio .presentacion {
     flex: 1;
     min-height: 0;
-    grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
-    gap: clamp(0.75rem, 2vh, 1.5rem) var(--espacio);
   }
 
-  .pagina-sobre-mi .titulo {
-    font-size: clamp(2.5rem, 9vh, 5.5rem);
+  .pagina-inicio .presentacion__texto {
+    gap: clamp(0.75rem, 2.4vh, 1.75rem);
   }
 
-  .pagina-sobre-mi .perfil__foto {
-    position: relative;
-    top: auto;
-    align-self: stretch;
-    aspect-ratio: auto;
-    height: 100%;
+  .pagina-inicio .presentacion__texto::before {
+    font-size: clamp(2rem, 7vh, 5rem);
   }
 
-  .pagina-sobre-mi .perfil__texto {
-    min-height: 0;
-    padding-top: clamp(0.75rem, 1.8vh, 1.25rem);
-    column-count: 2;
-    column-gap: var(--espacio);
-    column-rule: 1px solid rgba(13, 13, 13, 0.25);
-    font-size: clamp(0.85rem, 1.9vh, 1rem);
-    line-height: 1.45;
+  .pagina-inicio .titulo {
+    font-size: clamp(2.4rem, 8.5vh, 5.5rem);
   }
 
-  .pagina-sobre-mi .perfil__resumen {
-    font-size: clamp(0.95rem, 2.2vh, 1.2rem);
+  .pagina-inicio .presentacion__foto img {
+    max-height: calc(100vh - 4.5rem - 2 * clamp(1rem, 3vh, 2.5rem) - 3.5rem);
   }
 
-  .pagina-sobre-mi .perfil__subtitulo {
-    margin: clamp(0.8rem, 2vh, 1.5rem) 0 0.5rem;
-    break-after: avoid;
-  }
-
-  .pagina-sobre-mi .perfil__subtitulo:first-of-type {
-    break-before: column;
-    margin-top: 0;
-  }
-
-  .pagina-sobre-mi .lista-simple li {
-    padding: 0.3rem 0 0.3rem 1.4rem;
-    break-inside: avoid;
-  }
-
-  /* Formación: título y lista más compactos, imagen al alto de la pantalla */
+  /* Formación: la lista se reparte en todo el alto disponible */
   .pagina-formacion .seccion-lista {
     min-height: 0;
   }
@@ -1026,24 +999,35 @@ html {
   }
 
   .pagina-formacion .lista {
-    padding-bottom: clamp(1rem, 2.5vh, 2rem);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-bottom: clamp(1.25rem, 4vh, 3rem);
+  }
+
+  .pagina-formacion .lista ul {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pagina-formacion .lista__elemento {
+    flex: 1;
+    align-items: center;
+    padding: clamp(0.5rem, 1.4vh, 1rem) 0;
+    font-size: clamp(1rem, 2.6vh, 1.5rem);
   }
 
   .pagina-formacion .lista__grupo {
-    margin: clamp(1rem, 2.5vh, 2rem) 0 0.5rem;
+    margin: clamp(1.25rem, 3.5vh, 2.5rem) 0 0.6rem;
   }
 
   .pagina-formacion .lista__grupo:first-child {
     margin-top: 0;
   }
 
-  .pagina-formacion .lista__elemento {
-    padding: clamp(0.5rem, 1.4vh, 1rem) 0;
-    font-size: clamp(0.95rem, 2.2vh, 1.25rem);
-  }
-
   .pagina-formacion .lista__detalle {
-    margin-top: 0.25rem;
-    font-size: clamp(0.8rem, 1.8vh, 0.95rem);
+    margin-top: 0.35rem;
+    font-size: clamp(0.85rem, 2vh, 1.05rem);
   }
 }
