@@ -927,3 +927,123 @@ html {
     font-size: 0.72rem;
   }
 }
+
+
+/* =========================================================
+   12. AJUSTES FINALES (proyecto final, Unidad 5)
+   ========================================================= */
+
+/* Enlace "Ver en Vercel" de los proyectos */
+.proyecto__enlace {
+  margin-top: 1rem !important;
+}
+
+.proyecto__enlace .boton {
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+}
+
+/* --- SOBRE MÍ y FORMACIÓN: en PC todo cabe en una pantalla, sin scroll --- */
+@media (min-width: 1000px) and (min-height: 600px) {
+
+  .pagina-sobre-mi,
+  .pagina-formacion {
+    height: calc(100vh - 2 * clamp(0.5rem, 2vw, 1.5rem));
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .pagina-sobre-mi .contenido,
+  .pagina-formacion .contenido {
+    min-height: 0;
+  }
+
+  /* Sobre mí: foto | título + resumen + texto en dos columnas */
+  .pagina-sobre-mi .contenido {
+    display: flex;
+    padding: clamp(1rem, 2.5vh, 2rem) var(--margen);
+  }
+
+  .pagina-sobre-mi .perfil {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
+    gap: clamp(0.75rem, 2vh, 1.5rem) var(--espacio);
+  }
+
+  .pagina-sobre-mi .titulo {
+    font-size: clamp(2.5rem, 9vh, 5.5rem);
+  }
+
+  .pagina-sobre-mi .perfil__foto {
+    position: relative;
+    top: auto;
+    align-self: stretch;
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .pagina-sobre-mi .perfil__texto {
+    min-height: 0;
+    padding-top: clamp(0.75rem, 1.8vh, 1.25rem);
+    column-count: 2;
+    column-gap: var(--espacio);
+    column-rule: 1px solid rgba(13, 13, 13, 0.25);
+    font-size: clamp(0.85rem, 1.9vh, 1rem);
+    line-height: 1.45;
+  }
+
+  .pagina-sobre-mi .perfil__resumen {
+    font-size: clamp(0.95rem, 2.2vh, 1.2rem);
+  }
+
+  .pagina-sobre-mi .perfil__subtitulo {
+    margin: clamp(0.8rem, 2vh, 1.5rem) 0 0.5rem;
+    break-after: avoid;
+  }
+
+  .pagina-sobre-mi .perfil__subtitulo:first-of-type {
+    break-before: column;
+    margin-top: 0;
+  }
+
+  .pagina-sobre-mi .lista-simple li {
+    padding: 0.3rem 0 0.3rem 1.4rem;
+    break-inside: avoid;
+  }
+
+  /* Formación: título y lista más compactos, imagen al alto de la pantalla */
+  .pagina-formacion .seccion-lista {
+    min-height: 0;
+  }
+
+  .pagina-formacion .titulo {
+    font-size: clamp(2.5rem, 10vh, 6rem);
+    padding: clamp(1rem, 3vh, 2.5rem) var(--margen) clamp(0.75rem, 2vh, 1.5rem);
+  }
+
+  .pagina-formacion .imagen-lateral {
+    min-height: 0;
+  }
+
+  .pagina-formacion .lista {
+    padding-bottom: clamp(1rem, 2.5vh, 2rem);
+  }
+
+  .pagina-formacion .lista__grupo {
+    margin: clamp(1rem, 2.5vh, 2rem) 0 0.5rem;
+  }
+
+  .pagina-formacion .lista__grupo:first-child {
+    margin-top: 0;
+  }
+
+  .pagina-formacion .lista__elemento {
+    padding: clamp(0.5rem, 1.4vh, 1rem) 0;
+    font-size: clamp(0.95rem, 2.2vh, 1.25rem);
+  }
+
+  .pagina-formacion .lista__detalle {
+    margin-top: 0.25rem;
+    font-size: clamp(0.8rem, 1.8vh, 0.95rem);
+  }
+}
